@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043006-E075-KimberlingNestedFloorErrorBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $r=1+\\sqrt{2}$ and $s=\\sqrt{2}$. For each positive integer $n$, define\n\n$$a(n)=\\left\\lfloor r\\left\\lfloor sn\\right\\rfloor\\right\\rfloor.$$\n\nDetermine whether the following strict bounds hold for every positive integer $n$.\n\n$$1<rsn-a(n)<3.$$",
+          "title": "Kimberling’s strict bounds for the nested-floor error in OEIS A341239",
+          "value": "The conjecture asks for a uniform strict bound on the difference between a real linear function and a sequence defined by two successive floor operations."
+        },
+        "zh": {
+          "statement": "设 $r=1+\\sqrt{2}$，$s=\\sqrt{2}$。对每个正整数 $n$，定义\n\n$$a(n)=\\left\\lfloor r\\left\\lfloor sn\\right\\rfloor\\right\\rfloor.$$\n\n判断以下严格不等式是否对每个正整数 $n$ 都成立。\n\n$$1<rsn-a(n)<3.$$",
+          "title": "Kimberling 关于 OEIS A341239 嵌套取整误差的严格界",
+          "value": "这条猜想询问一个实数线性函数与两次向下取整所得数列之差是否具有统一的严格上下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS entry A341239. The opening conjecture in Comments, using the sequence definition in the entry heading and the Formula field.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling is credited as the author of the OEIS entry in which the conjecture appears.",
+        "revision": "5766ede800d0f82d1659df9bf0468ce7e2a02f89",
+        "sha256": "64485b1d9a92dbc098a6c9889d3089e15e54e9265ed306a2b5c947bf8a8b653c"
+      },
+      "state": "preparing",
+      "target_digest": "485a3ee241aa0ebbe467c0ab4764a63db9b6fa218f359b84fa4293fd3eaeaebe"
+    }
+  }
 }
