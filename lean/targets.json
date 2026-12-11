@@ -24,6 +24,30 @@
           "value": "这条猜想询问一个实数线性函数与两次向下取整所得数列之差是否具有统一的严格上下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes index one and excludes index zero. The error must lie in the open interval from one to three, which excludes equality at either endpoint.",
+        "correspondence": {
+          "conclusion": "The error is computed in the reals by subtracting the sequence term from the product of both multipliers and the index. Both comparisons with one and three are strict.",
+          "correspondence": "The frozen manuscript and both translations carry the source definitions and the full positive index condition. The two comparisons become a conjunction in Lean.",
+          "definitions": "The heading and Formula field define the inner multiplier as the positive square root of two, the outer multiplier as one plus that root, and the sequence term by successive floors.",
+          "hypotheses": "The offset and the conjecture put the first index at one. The Lean target quantifies over natural numbers and requires the index to be at least one.",
+          "reviewer": "site-review-gHkRTdps-1NQLtOkJPTItdHnGDA11Hl_rU4G2Pt8PsA",
+          "scope": "The two strict bounds constitute one conjecture in the opening comment. The later signed discussion of complementary Beatty sequences concerns related sequence identities.",
+          "source_statement": "OEIS entry A341239 opens Comments with the conjecture that the linear expression minus the sequence term is strictly between one and three at every positive integer index."
+        },
+        "dependencies": "The target imports Mathlib and uses the real square root, integer floor for real inputs, and the natural and integer coercions into the reals.",
+        "domains": "The index ranges over positive integers. The multipliers and products are real, both floors return integers, and Lean coerces the integer results as required for real arithmetic.",
+        "evidence": {
+          "audit_sha256": "b0631394d33079b278e843587cf2fa5536f134ca07919f54b0c021fb621fd298",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f78f7774537427893e9e53fd6ec553377581f26097f697a06a0533b93fafb30e"
+        },
+        "nonvacuity": "Index one satisfies the index restriction. The source lists a first term of two, so the sequence is being evaluated on the first admitted index.",
+        "preparer": "site-publication-5766ede800d0f82d1659df9bf0468ce7e2a02f89",
+        "reviewer": "site-review-gHkRTdps-1NQLtOkJPTItdHnGDA11Hl_rU4G2Pt8PsA",
+        "source_sha256": "64485b1d9a92dbc098a6c9889d3089e15e54e9265ed306a2b5c947bf8a8b653c",
+        "target_digest": "485a3ee241aa0ebbe467c0ab4764a63db9b6fa218f359b84fa4293fd3eaeaebe"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "5766ede800d0f82d1659df9bf0468ce7e2a02f89",
         "sha256": "64485b1d9a92dbc098a6c9889d3089e15e54e9265ed306a2b5c947bf8a8b653c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "485a3ee241aa0ebbe467c0ab4764a63db9b6fa218f359b84fa4293fd3eaeaebe"
     }
   }
