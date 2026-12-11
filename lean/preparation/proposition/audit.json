@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive choice of square root is explicit in the frozen assumptions and is the value taken by the Lean real square root at two.",
+      "clause": "real-parameters",
+      "conclusion": "These constants enter both the nested sequence definition and the real linear term from which its value is subtracted.",
+      "definitions": "The source sets the inner multiplier to the square root of two and the outer multiplier to one plus that root. The Lean let bindings implement these definitions in the same order.",
+      "dependencies": "The constant definitions use the Mathlib real square root and addition on real numbers.",
+      "hypotheses": "These constants are defined for the whole problem and impose no further restriction on the positive index.",
+      "nonvacuity": "Both multipliers are defined real numbers, and the first index is eligible for the conjecture.",
+      "quantifiers": "Both multipliers are fixed before the universal quantifier and therefore have the same values at every index.",
+      "scope_and_credit": "The constants are given in the heading and Formula field of Kimberling’s OEIS entry A341239.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is covered and index zero is outside the range given in the source.",
+      "clause": "positive-indices",
+      "conclusion": "The same admissible index is used in the sequence term and in both strict error comparisons.",
+      "definitions": "The natural number index is coerced into the reals in the inner floor and in the real linear term.",
+      "dependencies": "The occurrence of the index in the real expressions uses the standard natural number coercion into the reals.",
+      "hypotheses": "The premise requires the index to be at least one, exactly as the Comments and the recorded offset specify.",
+      "nonvacuity": "The natural number one satisfies the premise, so some indices fall within the quantifier’s effective range.",
+      "quantifiers": "The conjecture says the bounds hold for every index at least one. The Lean quantifier ranges over natural numbers with precisely that restriction.",
+      "scope_and_credit": "The positive index restriction belongs to the full conjecture in the opening comment of Kimberling’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assignment at the initial index agrees with the first listed sequence term, which is two.",
+      "clause": "nested-floor",
+      "conclusion": "The outer floor gives the integer sequence term that is converted to a real number before subtraction.",
+      "definitions": "Lean floors the inner multiplier times the index first, coerces that integer into the reals, multiplies by the outer multiplier, and floors the result.",
+      "dependencies": "The Lean definitions depend on the integer floor of a real number and the coercion from integers to reals between applications.",
+      "hypotheses": "The nested floor is defined for every admitted index using the two fixed real multipliers.",
+      "nonvacuity": "Both floors are defined on all real inputs, so every positive integer index yields a sequence term.",
+      "quantifiers": "The two applications of floor define the sequence term at each index covered by the universal quantifier.",
+      "scope_and_credit": "The source heading and Formula field give this definition. The later discussion of Beatty sequences is separate from the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integral argument the floor equals that argument, as required by the weak comparison in the definition.",
+      "clause": "floor-convention",
+      "conclusion": "The floor convention determines both integer values used to compute the sequence term and the error.",
+      "definitions": "The manuscript defines floor as the greatest integer less than or equal to its argument, which is the convention of the Lean integer floor.",
+      "dependencies": "Both occurrences use the same Mathlib integer floor operation and its real input convention.",
+      "hypotheses": "The inner product is real and the outer product is made real by coercing the inner integer floor.",
+      "nonvacuity": "The floor operation is total on the real numbers and is available on both products at the first index.",
+      "quantifiers": "The frozen assumption describes floor for any real argument and applies at both stages of the sequence definition.",
+      "scope_and_credit": "The standard floor convention supplies the meaning of the floor operation displayed in Kimberling’s definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded by the strict comparison signs. The index restriction includes one and excludes zero.",
+      "clause": "strict-error-bounds",
+      "conclusion": "The conjecture requires the error to exceed one and to be below three. Lean expresses the strict comparisons in the same direction and conjoins them.",
+      "definitions": "The error is the product of the outer multiplier, inner multiplier and index, minus the integer sequence term viewed as a real number.",
+      "dependencies": "The target uses real multiplication, subtraction and order, with standard real coercions for the index and the sequence term.",
+      "hypotheses": "The error comparisons follow the positive index premise and use the sequence term defined by both floors.",
+      "nonvacuity": "At index one the source sequence term is two and the corresponding error is the square root of two, strictly inside the requested interval.",
+      "quantifiers": "Both inequalities are asserted together for each positive integer index, matching the single quantified source sentence.",
+      "scope_and_credit": "Both endpoints are from the same opening conjecture of A341239. The separately sourced A341249 uses a different outer multiplier and upper endpoint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f78f7774537427893e9e53fd6ec553377581f26097f697a06a0533b93fafb30e",
+  "repository": "lean4human/L4H-20261211-043006-E075-KimberlingNestedFloorErrorBounds",
+  "reviewer_operation": "site-review-gHkRTdps-1NQLtOkJPTItdHnGDA11Hl_rU4G2Pt8PsA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A341239 heading and Formula field fix both multipliers and the nested floors. The offset and opening comment fix the positive index domain. The same comment requests both strict bounds on the linear expression minus the sequence value. The frozen manuscript, translations, and Lean proposition include every part of that single conjecture.",
+  "source_digest": "64485b1d9a92dbc098a6c9889d3089e15e54e9265ed306a2b5c947bf8a8b653c",
+  "target_id": "proposition"
+}
